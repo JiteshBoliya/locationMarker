@@ -66,6 +66,7 @@
   min-height: 500px;
 }
 
+/* Mobile responsive styles */
 @media (max-width: 768px) {
   .app-header {
     padding: 1.5rem 1rem;
@@ -73,10 +74,103 @@
     h1 {
       font-size: 2rem;
     }
+    
+    p {
+      font-size: 1rem;
+    }
   }
   
   .app-main {
     padding: 1rem;
     gap: 1rem;
+  }
+  
+  .search-section,
+  .map-section {
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .map-section {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 1rem 0.75rem;
+    
+    h1 {
+      font-size: 1.75rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+  
+  .app-main {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  
+  .search-section,
+  .map-section {
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 -0.75rem;
+    border-radius: 8px;
+  }
+  
+  .map-section {
+    min-height: 350px;
+  }
+}
+
+/* Landscape mobile orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .app-header {
+    padding: 1rem;
+    
+    h1 {
+      font-size: 1.5rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+  
+  .app-main {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  
+  .map-section {
+    min-height: 300px;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .app-header {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .search-section,
+  .map-section {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .app-header {
+    backdrop-filter: blur(15px);
+  }
+  
+  .search-section,
+  .map-section {
+    backdrop-filter: blur(15px);
   }
 }

@@ -11,7 +11,7 @@ declare var L: any;
   imports: [CommonModule],
   template: `
     <div class="map-container">
-      <div #mapElement class="map" [style.height]="'500px'"></div>
+      <div #mapElement class="map"></div>
       <div class="map-controls">
         <button (click)="centerOnUserLocation()" class="control-btn">
           📍 My Location
@@ -56,6 +56,11 @@ declare var L: any;
       font-size: 12px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       transition: all 0.2s ease;
+      min-height: 44px; /* Touch-friendly minimum size */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
     }
     
     .control-btn:hover {
@@ -67,6 +72,112 @@ declare var L: any;
       background: #007bff;
       color: white;
       border-color: #007bff;
+    }
+
+    /* Mobile responsive styles */
+    @media (max-width: 768px) {
+      .map-container {
+        height: 400px;
+        border-radius: 4px;
+      }
+      
+      .map-controls {
+        top: 8px;
+        right: 8px;
+        gap: 6px;
+      }
+      
+      .control-btn {
+        padding: 10px 14px;
+        font-size: 11px;
+        min-height: 48px;
+        border-radius: 8px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      }
+      
+      .control-btn:hover {
+        transform: none; /* Disable hover effects on mobile */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .map-container {
+        height: 350px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      
+      .map-controls {
+        top: 6px;
+        right: 6px;
+        gap: 4px;
+      }
+      
+      .control-btn {
+        padding: 12px 16px;
+        font-size: 10px;
+        min-height: 52px;
+        border-radius: 10px;
+      }
+    }
+
+    /* Landscape mobile orientation */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .map-container {
+        height: 300px;
+      }
+    }
+
+    /* Popup styles for mobile */
+    .marker-popup {
+      max-width: 280px;
+    }
+    
+    .popup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    
+    .popup-actions button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+    
+    .edit-btn {
+      background: #28a745;
+      color: white;
+    }
+    
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+    }
+    
+    .share-btn {
+      background: #17a2b8;
+      color: white;
+    }
+    
+    @media (max-width: 480px) {
+      .marker-popup {
+        max-width: 250px;
+      }
+      
+      .popup-actions {
+        gap: 6px;
+      }
+      
+      .popup-actions button {
+        padding: 10px 14px;
+        font-size: 11px;
+        min-height: 44px;
+      }
     }
   `]
 })
